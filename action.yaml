@@ -1,6 +1,11 @@
 name: Are Uncommited Changes?
 description: Composite action to check if are there any uncommited changes
 
+author: "CDQ AG"
+branding:
+  icon: 'info'
+  color: 'white'
+
 inputs:
   pattern:
     description: "grep pattern to filter ouput"
