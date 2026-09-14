@@ -1,0 +1,23 @@
+name: Are Uncommited Changes?
+description: Composite action to check if are there any uncommited changes
+
+inputs:
+  pattern:
+    description: "grep pattern to filter ouput"
+    default: ""
+
+outputs:
+  number:
+    description: "Number of changes"
+    value: ${{ steps.changes.outputs.number }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: changes
+      shell: sh
+      env:
+        PATTERN: ${{ inputs.pattern }}
+      run: |
+        number=$(git status --porcelain | sed 's/^.. //' | grep -E "$PATTERN" | wc -l)
+        echo "number=$number" >> $GITHUB_OUTPUT
